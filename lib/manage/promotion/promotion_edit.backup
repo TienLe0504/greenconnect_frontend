@@ -1,0 +1,1211 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:green_connect/BLoCPattern/blocs/promotioncampain/campaign_cubit.dart';
+import 'package:green_connect/manage/layout/admin_layout.dart';
+import 'package:green_connect/manage/common/admin_colors.dart';
+
+class PromotionEditScreen extends StatefulWidget {
+  final String promotionCampaignId; // *** NHẬN ID TỪ ROUTER ***
+  final String? tab;
+  final String? page;
+
+  const PromotionEditScreen({
+    Key? key,
+    required this.promotionCampaignId,
+    this.tab,
+    this.page,
+  }) : super(key: key);
+
+  @override
+  State<PromotionEditScreen> createState() => _PromotionEditScreenState();
+}
+
+class _PromotionEditScreenState extends State<PromotionEditScreen> {
+  final _formKey = GlobalKey<FormState>();
+
+  // Controllers cho Form
+  late TextEditingController _campaignNameController;
+  late TextEditingController _slugController;
+  late TextEditingController _viewUrlController;
+  late TextEditingController _descriptionController;
+  late TextEditingController _displayOrderController;
+  late TextEditingController _discountValueController;
+
+  // State
+  DateTime _startDate = DateTime.now();
+  DateTime _endDate = DateTime.now().add(const Duration(days: 30));
+  bool _isActive = true;
+  String? _campaignType;
+  XFile? _coverImage; // Ảnh mới
+  String? _existingCoverImageUrl; // Ảnh cũ (nếu có)
+
+  // State cho việc chọn sản phẩm
+  Map<String, bool> _selectedProducts =
+      {}; // Map<product_variant_id, isSelected>
+  String? _selectedCategoryFilter;
+  bool _selectAllInCategory = false;
+
+  // State cho phân trang
+  int _productSelectPage = 1;
+  final int _productSelectItemsPerPage = 10;
+  int _productSummaryPage = 1;
+  final int _productSummaryItemsPerPage = 5;
+
+  // State cho việc tải dữ liệu
+  bool _isLoading = true;
+  PromotionCampaign? _campaign; // Dữ liệu chiến dịch sẽ được fetch
+
+  // --- Dữ liệu Giả (Sẽ thay bằng BLoC) ---
+  final Map<String, String> _fakeCategories = {
+    'cat1': 'Rau củ',
+    'cat2': 'Trái cây',
+    'cat3': 'Thịt cá',
+  };
+
+  final List<_SimpleProductVariant> _fakeProductVariants = List.generate(25, (
+    index,
+  ) {
+    String catId = 'cat${(index % 3) + 1}';
+    String name = '';
+    if (catId == 'cat1') name = 'Rau củ $index';
+    if (catId == 'cat2') name = 'Trái cây $index';
+    if (catId == 'cat3') name = 'Thịt cá $index';
+
+    return _SimpleProductVariant(
+      id: 'variant_$index',
+      productName: name,
+      variantName: (index % 2 == 0) ? '500g' : '1kg',
+      sku: 'SKU-${index.toString().padLeft(4, '0')}',
+      categoryId: catId,
+      price: (index + 1) * 10000,
+      stockQuantity: index * 5,
+      imageUrl: 'https://via.placeholder.com/100?text=Prod+$index',
+    );
+  });
+  // ----------------------------------------
+
+  @override
+  void initState() {
+    super.initState();
+    // Khởi tạo controller rỗng trước
+    _campaignNameController = TextEditingController();
+    _slugController = TextEditingController();
+    _viewUrlController = TextEditingController();
+    _descriptionController = TextEditingController();
+    _displayOrderController = TextEditingController();
+    _discountValueController = TextEditingController();
+
+    // Gọi hàm fetch dữ liệu
+    _fetchPromotionDetails();
+  }
+
+  Future<void> _fetchPromotionDetails() async {
+    // Đây là nơi bạn sẽ gọi:
+    // context.read<PromotionBloc>().add(FetchPromotion(widget.promotionCampaignId));
+
+    // ---- GIẢ LẬP BLOC/CUBIT FETCH DATA ----
+    setState(() => _isLoading = true);
+    await Future.delayed(const Duration(milliseconds: 300)); // Giả lập chờ API
+
+    // Giả lập dữ liệu Campaign trả về
+    _campaign = PromotionCampaign(
+      id: widget.promotionCampaignId,
+      campaignName: 'Flash Sale 11/11 (Đã tải)',
+      description: 'Mô tả đã tải từ BLoC/API.',
+      startDate: DateTime.now().subtract(const Duration(days: 5)),
+      endDate: DateTime.now().add(const Duration(days: 10)),
+      isActive: true,
+      slug: 'flash-sale-11-11',
+      coverBannerUrl:
+          'https://via.placeholder.com/600x400.png?text=Fetched+Banner',
+      campaignType: 'FLASH_SALE',
+      createdAt: DateTime.now().subtract(const Duration(days: 6)),
+      updatedAt: DateTime.now().subtract(const Duration(days: 1)),
+      // Giả lập sản phẩm đã chọn
+      products: [
+        PromotionProduct(
+          campaignId: widget.promotionCampaignId,
+          productId: 'variant_2',
+          discountType: 'PERCENTAGE',
+          discountValue: 25,
+        ),
+        PromotionProduct(
+          campaignId: widget.promotionCampaignId,
+          productId: 'variant_5',
+          discountType: 'PERCENTAGE',
+          discountValue: 25,
+        ),
+      ],
+    );
+
+    // --- ĐIỀN DỮ LIỆU VÀO FORM ---
+    if (_campaign != null) {
+      _campaignNameController.text = _campaign!.campaignName;
+      _slugController.text = _campaign!.slug;
+      _viewUrlController.text = _campaign!.slug;
+      _descriptionController.text = _campaign!.description ?? '';
+      _displayOrderController.text =
+          '0'; // Bạn chưa có displayOrder trong model
+      _campaignType = _campaign!.campaignType;
+      _startDate = _campaign!.startDate;
+      _endDate = _campaign!.endDate;
+      _isActive = _campaign!.isActive;
+      _existingCoverImageUrl = _campaign!.coverBannerUrl; // Lưu ảnh cũ
+
+      // Điền thông tin giảm giá (giảm theo phần trăm)
+      if (_campaign!.products.isNotEmpty) {
+        _discountValueController.text =
+            _campaign!.products.first.discountValue?.toStringAsFixed(0) ?? '';
+      }
+
+      // Điền danh sách sản phẩm đã chọn
+      _selectedProducts = {};
+      for (var product in _campaign!.products) {
+        _selectedProducts[product.productId] = true;
+      }
+    }
+
+    setState(() => _isLoading = false);
+    // ---- KẾT THÚC GIẢ LẬP ----
+  }
+
+  @override
+  void dispose() {
+    _campaignNameController.dispose();
+    _slugController.dispose();
+    _viewUrlController.dispose();
+    _descriptionController.dispose();
+    _displayOrderController.dispose();
+    _discountValueController.dispose();
+    super.dispose();
+  }
+
+  // Hàm chọn ngày (Không đổi)
+  Future<void> _selectDateRange() async {
+    final DateTimeRange? picked = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime.now().subtract(const Duration(days: 30)),
+      lastDate: DateTime.now().add(const Duration(days: 365)),
+      initialDateRange: DateTimeRange(start: _startDate, end: _endDate),
+    );
+    if (picked != null &&
+        picked != DateTimeRange(start: _startDate, end: _endDate)) {
+      setState(() {
+        _startDate = picked.start;
+        _endDate = picked.end;
+      });
+    }
+  }
+
+  // Hàm chọn ảnh banner (Không đổi)
+  Future<void> _pickImage() async {
+    final ImagePicker _picker = ImagePicker();
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+    if (image != null) {
+      setState(() {
+        _coverImage = image;
+      });
+    }
+  }
+
+  // Hàm tick "Chọn tất cả (theo bộ lọc)" (Không đổi)
+  void _toggleSelectAll(
+    bool? value,
+    List<_SimpleProductVariant> currentFilteredProducts,
+  ) {
+    setState(() {
+      _selectAllInCategory = value ?? false;
+      for (var product in currentFilteredProducts) {
+        _selectedProducts[product.id] = _selectAllInCategory;
+      }
+    });
+  }
+
+  // Hàm bỏ tick sản phẩm (từ bảng Tóm tắt) (Không đổi)
+  void _unselectProduct(String productId) {
+    setState(() {
+      _selectedProducts[productId] = false;
+      _productSummaryPage = 1; // Reset trang tóm tắt về 1
+    });
+  }
+
+  // *** THAY ĐỔI: Hàm (giả lập) CẬP NHẬT ***
+  void _updatePromotion() {
+    if (!_formKey.currentState!.validate()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Vui lòng điền đầy đủ các trường bắt buộc'),
+        ),
+      );
+      return;
+    }
+
+    // 1. Lấy danh sách sản phẩm đã chọn
+    final List<String> selectedProductIds = [];
+    _selectedProducts.forEach((productId, isSelected) {
+      if (isSelected) {
+        selectedProductIds.add(productId);
+      }
+    });
+
+    if (selectedProductIds.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Bạn phải chọn ít nhất 1 sản phẩm để áp dụng'),
+        ),
+      );
+      return;
+    }
+
+    // 2. Tạo payload cho bảng `promotion_campaigns`
+    final payloadCampaign = {
+      'campaign_id': widget.promotionCampaignId, // Gửi ID
+      'campaign_name': _campaignNameController.text,
+      'slug': _slugController.text,
+      'view_url': _viewUrlController.text,
+      'description': _descriptionController.text,
+      'display_order': int.tryParse(_displayOrderController.text) ?? 0,
+      'campaign_type': _campaignType,
+      'start_date': _startDate.toIso8601String(),
+      'end_date': _endDate.toIso8601String(),
+      'is_active': _isActive,
+      'cover_banner_url':
+          _coverImage?.name ?? _existingCoverImageUrl ?? '', // Ưu tiên ảnh mới
+    };
+
+    // 3. Tạo payload cho bảng `promotion_products`
+    final payloadProducts = selectedProductIds.map((productId) {
+      return {
+        'product_id': productId, // Đây nên là product_variant_id
+        'discount_type': 'PERCENTAGE',
+        'discount_value': double.tryParse(_discountValueController.text) ?? 0,
+      };
+    }).toList();
+
+    // (Đây là nơi bạn sẽ gọi BLoC/Cubit)
+    print('--- UPDATING PROMOTION CAMPAIGN PAYLOAD ---');
+    print(payloadCampaign);
+    print(
+      '--- UPDATING PROMOTION PRODUCTS (${payloadProducts.length} items) ---',
+    );
+    print(payloadProducts);
+    print('-----------------------------------------');
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Đã cập nhật chiến dịch thành công! (Kiểm tra console)'),
+        backgroundColor: AdminColors.success,
+      ),
+    );
+
+    // ✅ Lưu state trước khi navigate back
+    final tab = widget.tab ?? 'all';
+    final page = int.tryParse(widget.page ?? '1') ?? 1;
+    context.read<CampaignsCubit>().saveCurrentPage(page - 1, tab);
+
+    // Quay về trang danh sách (sẽ load lại)
+    context.go('/admin/promotions?tab=$tab&page=$page');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // === LOGIC LỌC VÀ PHÂN TRANG (Tương tự file Add) ===
+
+    final List<_SimpleProductVariant> filteredProducts = _fakeProductVariants
+        .where((p) {
+          if (_selectedCategoryFilter == null) return true;
+          return p.categoryId == _selectedCategoryFilter;
+        })
+        .toList();
+
+    final totalProductSelectPages =
+        (filteredProducts.length / _productSelectItemsPerPage).ceil();
+    final selectStartIndex =
+        (_productSelectPage - 1) * _productSelectItemsPerPage;
+    final selectEndIndex = (selectStartIndex + _productSelectItemsPerPage)
+        .clamp(0, filteredProducts.length);
+    final paginatedSelectProducts = filteredProducts.sublist(
+      selectStartIndex,
+      selectEndIndex,
+    );
+
+    if (totalProductSelectPages > 0 &&
+        _productSelectPage > totalProductSelectPages) {
+      _productSelectPage = totalProductSelectPages;
+    }
+
+    _selectAllInCategory =
+        filteredProducts.isNotEmpty &&
+        filteredProducts.every((p) => _selectedProducts[p.id] == true);
+
+    final List<_SimpleProductVariant> selectedSimpleProducts = [];
+    _selectedProducts.forEach((productId, isSelected) {
+      if (isSelected) {
+        final product = _fakeProductVariants.firstWhere(
+          (p) => p.id == productId,
+          orElse: () => _SimpleProductVariant(
+            id: 'error',
+            sku: '',
+            productName: 'Lỗi',
+            variantName: '',
+            categoryId: '',
+            price: 0,
+            stockQuantity: 0,
+            imageUrl: '',
+          ),
+        );
+        selectedSimpleProducts.add(product);
+      }
+    });
+
+    final totalProductSummaryPages =
+        (selectedSimpleProducts.length / _productSummaryItemsPerPage).ceil();
+    final summaryStartIndex =
+        (_productSummaryPage - 1) * _productSummaryItemsPerPage;
+    final summaryEndIndex = (summaryStartIndex + _productSummaryItemsPerPage)
+        .clamp(0, selectedSimpleProducts.length);
+    final paginatedSummaryProducts = selectedSimpleProducts.sublist(
+      summaryStartIndex,
+      summaryEndIndex,
+    );
+
+    if (totalProductSummaryPages > 0 &&
+        _productSummaryPage > totalProductSummaryPages) {
+      _productSummaryPage = totalProductSummaryPages;
+    }
+
+    // ==========================================
+
+    return AdminLayout(
+      pageTitle: 'Chỉnh sửa Chiến dịch',
+      currentRoute: '/manage/promotions',
+      child: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header
+              _buildHeader(context),
+              const SizedBox(height: 24),
+
+              // *** THAY ĐỔI: Thêm trình tải (loading) ***
+              if (_isLoading)
+                const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(32.0),
+                    child: CircularProgressIndicator(),
+                  ),
+                )
+              else if (_campaign == null) // Nếu fetch lỗi
+                const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(32.0),
+                    child: Text('Không thể tải dữ liệu chiến dịch.'),
+                  ),
+                )
+              else
+                // Layout Responsive
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    const double breakpoint = 960;
+                    if (constraints.maxWidth > breakpoint) {
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: _buildLeftColumn(
+                              filteredProducts,
+                              paginatedSelectProducts,
+                              totalProductSelectPages,
+                            ),
+                          ),
+                          const SizedBox(width: 24),
+                          Expanded(flex: 1, child: _buildRightColumn()),
+                        ],
+                      );
+                    } else {
+                      return Column(
+                        children: [
+                          _buildLeftColumn(
+                            filteredProducts,
+                            paginatedSelectProducts,
+                            totalProductSelectPages,
+                          ),
+                          const SizedBox(height: 24),
+                          _buildRightColumn(),
+                        ],
+                      );
+                    }
+                  },
+                ),
+
+              // Tóm tắt (Hiển thị ở dưới cùng)
+              // Phải kiểm tra _isLoading trước khi hiển thị
+              if (!_isLoading && _campaign != null) ...[
+                const SizedBox(height: 24),
+                _buildSummaryCard(
+                  selectedSimpleProducts,
+                  paginatedSummaryProducts,
+                  totalProductSummaryPages,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        // --- CỤM TIÊU ĐỀ ---
+        Expanded(
+          child: Row(
+            children: [
+              // --- NÚT BACK ---
+              IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () {
+                  // ✅ Lưu state trước khi navigate
+                  final tab = widget.tab ?? 'all';
+                  final page = int.tryParse(widget.page ?? '1') ?? 1;
+                  context.read<CampaignsCubit>().saveCurrentPage(page - 1, tab);
+                  context.go('/admin/promotions?tab=$tab&page=$page');
+                },
+                tooltip: 'Quay lại danh sách',
+              ),
+              const SizedBox(width: 8),
+              // --- TIÊU ĐỀ ---
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _isLoading
+                          ? 'Đang tải...'
+                          : 'Chỉnh sửa: ${_campaign?.campaignName ?? ''}',
+                      style: GoogleFonts.montserrat(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: AdminColors.textPrimary,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        // --- CỤM NÚT LƯU/HỦY ---
+        Row(
+          children: [
+            TextButton(
+              onPressed: () {
+                // ✅ Lưu state trước khi navigate
+                final tab = widget.tab ?? 'all';
+                final page = int.tryParse(widget.page ?? '1') ?? 1;
+                context.read<CampaignsCubit>().saveCurrentPage(page - 1, tab);
+                context.go('/admin/promotions?tab=$tab&page=$page');
+              },
+              child: Text(
+                'Hủy bỏ',
+                style: GoogleFonts.montserrat(
+                  fontWeight: FontWeight.w600,
+                  color: AdminColors.textSecondary,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            ElevatedButton.icon(
+              onPressed: _isLoading ? null : _updatePromotion, // Đổi hàm
+              icon: const Icon(Icons.save),
+              label: Text(
+                'Cập nhật', // Đổi chữ
+                style: GoogleFonts.montserrat(fontWeight: FontWeight.w600),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AdminColors.primary,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 12,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  // --- CỘT TRÁI ---
+
+  Widget _buildLeftColumn(
+    List<_SimpleProductVariant> filteredProducts,
+    List<_SimpleProductVariant> paginatedProducts,
+    int totalProductSelectPages,
+  ) {
+    return Column(
+      children: [
+        _buildMainInfoCard(),
+        const SizedBox(height: 24),
+        _buildProductSelectionCard(
+          filteredProducts,
+          paginatedProducts,
+          totalProductSelectPages,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMainInfoCard() {
+    return _buildCard(
+      title: 'Thông tin cơ bản',
+      child: Column(
+        children: [
+          _buildTextFormField(
+            controller: _campaignNameController,
+            label: 'Tên chiến dịch',
+            validator: Validators.required,
+          ),
+          const SizedBox(height: 16),
+          _buildTextFormField(
+            controller: _slugController,
+            label: 'Slug (URL thân thiện)',
+            hint: 'ví dụ: flash-sale-2025',
+            validator: Validators.required,
+          ),
+          const SizedBox(height: 16),
+          _buildTextFormField(
+            controller: _viewUrlController,
+            label: 'URL View (đường dẫn xem)',
+            hint: 'ví dụ: /campaigns/flash-sale-2025',
+            validator: Validators.required,
+          ),
+          const SizedBox(height: 16),
+          _buildTextFormField(
+            controller: _descriptionController,
+            label: 'Mô tả',
+            maxLines: 3,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProductSelectionCard(
+    List<_SimpleProductVariant> filteredProducts,
+    List<_SimpleProductVariant> paginatedProducts,
+    int totalProductSelectPages,
+  ) {
+    return _buildCard(
+      title: 'Sản phẩm áp dụng',
+      child: Column(
+        children: [
+          // Filter theo danh mục
+          Row(
+            children: [
+              Expanded(
+                child: DropdownButtonFormField<String>(
+                  value: _selectedCategoryFilter,
+                  decoration: _buildInputDecoration(label: 'Lọc theo danh mục'),
+                  items: [
+                    DropdownMenuItem(
+                      value: null,
+                      child: Text(
+                        'Tất cả danh mục',
+                        style: GoogleFonts.montserrat(fontSize: 12),
+                      ),
+                    ),
+                    ..._fakeCategories.entries.map(
+                      (e) => DropdownMenuItem(
+                        value: e.key,
+                        child: Text(
+                          e.value,
+                          style: GoogleFonts.montserrat(fontSize: 12),
+                        ),
+                      ),
+                    ),
+                  ],
+                  onChanged: (val) {
+                    setState(() {
+                      _selectedCategoryFilter = val;
+                      _productSelectPage = 1; // Reset trang khi đổi filter
+                    });
+                  },
+                ),
+              ),
+              const SizedBox(width: 8),
+              // Checkbox "Chọn tất cả"
+              Tooltip(
+                message:
+                    'Chọn tất cả sản phẩm trong danh mục đã lọc (${filteredProducts.length} sản phẩm)',
+                child: Checkbox(
+                  value: _selectAllInCategory,
+                  onChanged: (val) {
+                    _toggleSelectAll(val, filteredProducts);
+                  },
+                ),
+              ),
+              Text('Tất cả', style: GoogleFonts.montserrat(fontSize: 11)),
+            ],
+          ),
+          const SizedBox(height: 16),
+          // Bảng chọn sản phẩm
+          Container(
+            height: 400,
+            decoration: BoxDecoration(
+              border: Border.all(color: AdminColors.border),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: ListView.builder(
+              itemCount: paginatedProducts.length,
+              itemBuilder: (context, index) {
+                final product = paginatedProducts[index];
+                final isSelected = _selectedProducts[product.id] ?? false;
+
+                return CheckboxListTile(
+                  value: isSelected,
+                  onChanged: (bool? value) {
+                    setState(() {
+                      _selectedProducts[product.id] = value ?? false;
+                    });
+                  },
+                  controlAffinity: ListTileControlAffinity.leading,
+                  dense: true,
+                  secondary: Container(
+                    // Ảnh
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      image: DecorationImage(
+                        image: NetworkImage(product.imageUrl),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  title: Text(
+                    product.fullName, // Dùng Tên đầy đủ
+                    style: GoogleFonts.montserrat(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'SKU: ${product.sku}',
+                        style: GoogleFonts.montserrat(
+                          fontSize: 10,
+                          color: AdminColors.textHint,
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            'Giá: ${NumberFormat.currency(locale: 'vi_VN', symbol: 'đ').format(product.price)}',
+                            style: GoogleFonts.montserrat(
+                              fontSize: 11,
+                              color: AdminColors.primary,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Text(
+                            'Tồn kho: ${product.stockQuantity}',
+                            style: GoogleFonts.montserrat(
+                              fontSize: 11,
+                              color: product.stockQuantity > 0
+                                  ? AdminColors.success
+                                  : AdminColors.error,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+          // Phân trang cho bảng sản phẩm
+          _buildProductPagination('select', totalProductSelectPages),
+        ],
+      ),
+    );
+  }
+
+  // Bảng tóm tắt
+  Widget _buildSummaryCard(
+    List<_SimpleProductVariant> selectedSimpleProducts,
+    List<_SimpleProductVariant> paginatedSummaryProducts,
+    int totalSummaryPages,
+  ) {
+    if (totalSummaryPages > 0 && _productSummaryPage > totalSummaryPages) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          setState(() {
+            _productSummaryPage = totalSummaryPages;
+          });
+        }
+      });
+    }
+
+    return _buildCard(
+      title: 'Sản phẩm đã chọn (${selectedSimpleProducts.length})',
+      child: Column(
+        children: [
+          if (selectedSimpleProducts.isEmpty)
+            Container(
+              height: 100,
+              child: Center(
+                child: Text(
+                  'Chưa chọn sản phẩm nào.',
+                  style: GoogleFonts.montserrat(
+                    fontSize: 12,
+                    color: AdminColors.textHint,
+                  ),
+                ),
+              ),
+            )
+          else ...[
+            Container(
+              constraints: BoxConstraints(maxHeight: 300),
+              decoration: BoxDecoration(
+                border: Border.all(color: AdminColors.border),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: paginatedSummaryProducts.length,
+                itemBuilder: (context, index) {
+                  final product = paginatedSummaryProducts[index];
+                  return ListTile(
+                    dense: true,
+                    leading: Container(
+                      width: 30,
+                      height: 30,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        image: DecorationImage(
+                          image: NetworkImage(product.imageUrl),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    title: Text(
+                      product.fullName,
+                      style: GoogleFonts.montserrat(fontSize: 12),
+                    ),
+                    subtitle: Text(
+                      'SKU: ${product.sku} | Giá: ${NumberFormat.currency(locale: 'vi_VN', symbol: 'đ').format(product.price)}',
+                      style: GoogleFonts.montserrat(
+                        fontSize: 11,
+                        color: AdminColors.textSecondary,
+                      ),
+                    ),
+                    trailing: IconButton(
+                      icon: Icon(
+                        Icons.delete_outline,
+                        color: AdminColors.error,
+                        size: 18,
+                      ),
+                      onPressed: () {
+                        _unselectProduct(product.id);
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
+            _buildProductPagination('summary', totalSummaryPages),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProductPagination(String type, int totalPages) {
+    int currentPage = (type == 'select')
+        ? _productSelectPage
+        : _productSummaryPage;
+
+    if (totalPages <= 1) return const SizedBox.shrink();
+
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Text(
+            'Trang $currentPage / $totalPages',
+            style: GoogleFonts.montserrat(
+              fontSize: 11,
+              color: AdminColors.textSecondary,
+            ),
+          ),
+          IconButton(
+            iconSize: 20,
+            onPressed: currentPage > 1
+                ? () {
+                    setState(() {
+                      if (type == 'select')
+                        _productSelectPage--;
+                      else
+                        _productSummaryPage--;
+                    });
+                  }
+                : null,
+            icon: const Icon(Icons.chevron_left),
+          ),
+          IconButton(
+            iconSize: 20,
+            onPressed: currentPage < totalPages
+                ? () {
+                    setState(() {
+                      if (type == 'select')
+                        _productSelectPage++;
+                      else
+                        _productSummaryPage++;
+                    });
+                  }
+                : null,
+            icon: const Icon(Icons.chevron_right),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // --- CỘT PHẢI ---
+
+  Widget _buildRightColumn() {
+    return Column(
+      children: [
+        _buildScheduleCard(),
+        const SizedBox(height: 24),
+        _buildDisplayCard(),
+        const SizedBox(height: 24),
+        _buildDiscountCard(),
+      ],
+    );
+  }
+
+  Widget _buildScheduleCard() {
+    // (Không đổi)
+    return _buildCard(
+      title: 'Thời gian & Trạng thái',
+      child: Column(
+        children: [
+          _buildInfoRow(
+            'Ngày bắt đầu',
+            DateFormat('dd/MM/yyyy').format(_startDate),
+          ),
+          const SizedBox(height: 12),
+          _buildInfoRow(
+            'Ngày kết thúc',
+            DateFormat('dd/MM/yyyy').format(_endDate),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: _selectDateRange,
+              icon: const Icon(Icons.calendar_today, size: 16),
+              label: Text(
+                'Chọn khoảng ngày',
+                style: GoogleFonts.montserrat(fontWeight: FontWeight.w600),
+              ),
+            ),
+          ),
+          const Divider(height: 24),
+          SwitchListTile(
+            title: Text(
+              'Kích hoạt chiến dịch',
+              style: GoogleFonts.montserrat(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            subtitle: Text(
+              _isActive ? 'Chiến dịch sẽ hiển thị' : 'Chiến dịch đang tắt',
+              style: GoogleFonts.montserrat(
+                fontSize: 11,
+                color: AdminColors.textSecondary,
+              ),
+            ),
+            value: _isActive,
+            onChanged: (val) => setState(() => _isActive = val),
+            activeColor: AdminColors.success,
+            contentPadding: EdgeInsets.zero,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDisplayCard() {
+    // *** THAY ĐỔI: Xử lý ảnh mới và ảnh cũ ***
+    Widget bannerWidget;
+    if (_coverImage != null) {
+      // 1. Ưu tiên ảnh mới chọn
+      bannerWidget = kIsWeb
+          ? Image.network(_coverImage!.path, fit: BoxFit.cover)
+          : Image.file(File(_coverImage!.path), fit: BoxFit.cover);
+    } else if (_existingCoverImageUrl != null &&
+        _existingCoverImageUrl!.isNotEmpty) {
+      // 2. Dùng ảnh cũ đã fetch
+      bannerWidget = Image.network(
+        _existingCoverImageUrl!,
+        fit: BoxFit.cover,
+        errorBuilder: (c, e, s) =>
+            const Icon(Icons.broken_image, color: AdminColors.textHint),
+      );
+    } else {
+      // 3. Không có ảnh
+      bannerWidget = const Center(
+        child: Icon(Icons.add_a_photo_outlined, color: AdminColors.textHint),
+      );
+    }
+
+    return _buildCard(
+      title: 'Hiển thị',
+      child: Column(
+        children: [
+          _buildTextFormField(
+            controller: _displayOrderController,
+            label: 'Thứ tự hiển thị (display_order)',
+            keyboardType: TextInputType.number,
+            validator: Validators.isNumber,
+          ),
+          const SizedBox(height: 16),
+          DropdownButtonFormField<String>(
+            value: _campaignType,
+            decoration: _buildInputDecoration(label: 'Loại chiến dịch'),
+            hint: Text(
+              'Chọn loại chiến dịch',
+              style: GoogleFonts.montserrat(fontSize: 12),
+            ),
+            items: [
+              DropdownMenuItem(
+                value: 'FLASH_SALE',
+                child: Text(
+                  'Flash Sale',
+                  style: GoogleFonts.montserrat(fontSize: 12),
+                ),
+              ),
+              DropdownMenuItem(
+                value: 'EVENT',
+                child: Text(
+                  'Sự kiện (Event)',
+                  style: GoogleFonts.montserrat(fontSize: 12),
+                ),
+              ),
+              DropdownMenuItem(
+                value: 'NORMAL',
+                child: Text(
+                  'Khuyến mãi thường',
+                  style: GoogleFonts.montserrat(fontSize: 12),
+                ),
+              ),
+            ],
+            onChanged: (val) {
+              setState(() {
+                _campaignType = val;
+              });
+            },
+            validator: Validators.required,
+          ),
+          const SizedBox(height: 16),
+          Container(
+            height: 150,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              border: Border.all(color: AdminColors.border),
+              borderRadius: BorderRadius.circular(8),
+              color: AdminColors.background,
+            ),
+            child: InkWell(
+              onTap: _pickImage,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: bannerWidget, // Hiển thị widget đã xử lý
+              ),
+            ),
+          ),
+          Text(
+            'Ảnh bìa (Cover Banner)',
+            style: GoogleFonts.montserrat(
+              fontSize: 10,
+              color: AdminColors.textHint,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDiscountCard() {
+    // Chỉ giữ lại phần trăm giảm giá
+    return _buildCard(
+      title: 'Giảm giá áp dụng',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Mức giảm theo phần trăm này sẽ áp dụng cho TẤT CẢ sản phẩm bạn đã chọn ở trên.',
+            style: GoogleFonts.montserrat(
+              fontSize: 11,
+              color: AdminColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _buildTextFormField(
+            controller: _discountValueController,
+            label: 'Phần trăm giảm (%)',
+            hint: 'Ví dụ: 10, 25, 50',
+            keyboardType: TextInputType.number,
+            validator: Validators.isNumber,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Nhập giá trị từ 0-100',
+            style: GoogleFonts.montserrat(
+              fontSize: 10,
+              color: AdminColors.textHint,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // --- Helper Widgets ---
+
+  Widget _buildCard({required String title, required Widget child}) {
+    // (Không đổi)
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AdminColors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AdminColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 1),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: GoogleFonts.montserrat(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: AdminColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 16),
+          child,
+        ],
+      ),
+    );
+  }
+
+  InputDecoration _buildInputDecoration({required String label, String? hint}) {
+    // (Không đổi)
+    return InputDecoration(
+      labelText: label,
+      hintText: hint,
+      labelStyle: GoogleFonts.montserrat(
+        color: AdminColors.textSecondary,
+        fontSize: 12,
+      ),
+      hintStyle: GoogleFonts.montserrat(
+        color: AdminColors.textHint,
+        fontSize: 12,
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: AdminColors.border),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: AdminColors.border),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: AdminColors.primary, width: 2),
+      ),
+    );
+  }
+
+  Widget _buildTextFormField({
+    required TextEditingController controller,
+    required String label,
+    String? hint,
+    String? Function(String?)? validator,
+    int maxLines = 1,
+    TextInputType keyboardType = TextInputType.text,
+    bool readOnly = false, // Thêm
+  }) {
+    return TextFormField(
+      controller: controller,
+      validator: validator,
+      maxLines: maxLines,
+      keyboardType: keyboardType,
+      readOnly: readOnly, // Thêm
+      style: GoogleFonts.montserrat(
+        fontSize: 12,
+        color: readOnly ? AdminColors.textSecondary : AdminColors.textPrimary,
+      ),
+      decoration: _buildInputDecoration(label: label, hint: hint).copyWith(
+        fillColor: readOnly ? AdminColors.background : null,
+        filled: readOnly, // Thêm
+      ),
+    );
+  }
+
+  Widget _buildInfoRow(String label, String value, {bool isTotal = false}) {
+    // (Không đổi)
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: GoogleFonts.montserrat(
+            fontSize: isTotal ? 14 : 12,
+            color: isTotal
+                ? AdminColors.textPrimary
+                : AdminColors.textSecondary,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        Flexible(
+          child: Text(
+            value,
+            style: GoogleFonts.montserrat(
+              fontSize: isTotal ? 16 : 13,
+              color: AdminColors.textPrimary,
+              fontWeight: isTotal ? FontWeight.w700 : FontWeight.w600,
+            ),
+            textAlign: TextAlign.right,
+          ),
+        ),
+      ],
+    );
+  }
+}

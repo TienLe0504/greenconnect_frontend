@@ -1,0 +1,138 @@
+[
+  {
+    "name": "Thành phố Hà Nội",
+    "code": 1
+  },
+  {
+    "name": "Tỉnh Tuyên Quang",
+    "code": 8
+  },
+  {
+    "name": "Tỉnh Cao Bằng",
+    "code": 4
+  },
+  {
+    "name": "Tỉnh Thái Nguyên",
+    "code": 19
+  },
+  {
+    "name": "Tỉnh Lào Cai",
+    "code": 15
+  },
+  {
+    "name": "Tỉnh Điện Biên",
+    "code": 11
+  },
+  {
+    "name": "Tỉnh Lai Châu",
+    "code": 12
+  },
+  {
+    "name": "Tỉnh Sơn La",
+    "code": 14
+  },
+  {
+    "name": "Tỉnh Phú Thọ",
+    "code": 25
+  },
+  {
+    "name": "Tỉnh Lạng Sơn",
+    "code": 20
+  },
+  {
+    "name": "Tỉnh Quảng Ninh",
+    "code": 22
+  },
+  {
+    "name": "Tỉnh Bắc Ninh",
+    "code": 24
+  },
+  {
+    "name": "Thành phố Hải Phòng",
+    "code": 31
+  },
+  {
+    "name": "Tỉnh Hưng Yên",
+    "code": 33
+  },
+  {
+    "name": "Tỉnh Ninh Bình",
+    "code": 37
+  },
+  {
+    "name": "Tỉnh Thanh Hóa",
+    "code": 38
+  },
+  {
+    "name": "Tỉnh Nghệ An",
+    "code": 40
+  },
+  {
+    "name": "Tỉnh Hà Tĩnh",
+    "code": 42
+  },
+  {
+    "name": "Tỉnh Quảng Trị",
+    "code": 44
+  },
+  {
+    "name": "Thành phố Huế",
+    "code": 46
+  },
+  {
+    "name": "Thành phố Đà Nẵng",
+    "code": 48
+  },
+  {
+    "name": "Tỉnh Quảng Ngãi",
+    "code": 51
+  },
+  {
+    "name": "Tỉnh Gia Lai",
+    "code": 52
+  },
+  {
+    "name": "Tỉnh Đắk Lắk",
+    "code": 66
+  },
+  {
+    "name": "Tỉnh Khánh Hòa",
+    "code": 56
+  },
+  {
+    "name": "Tỉnh Lâm Đồng",
+    "code": 68
+  },
+  {
+    "name": "Tỉnh Đồng Nai",
+    "code": 75
+  },
+  {
+    "name": "Tỉnh Tây Ninh",
+    "code": 80
+  },
+  {
+    "name": "Thành phố Hồ Chí Minh",
+    "code": 79
+  },
+  {
+    "name": "Tỉnh Đồng Tháp",
+    "code": 82
+  },
+  {
+    "name": "Tỉnh Vĩnh Long",
+    "code": 86
+  },
+  {
+    "name": "Tỉnh An Giang",
+    "code": 91
+  },
+  {
+    "name": "Thành phố Cần Thơ",
+    "code": 92
+  },
+  {
+    "name": "Tỉnh Cà Mau",
+    "code": 96
+  }
+]

@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "green_connect (debug mode)",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "green_connect (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "green_connect (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        }
+        , 
+{
+    "name": "Chrome (Test Profile)",
+    "request": "launch",
+    "type": "dart",
+    "deviceId": "chrome",
+    "args": [
+        "--web-browser-flag=--user-data-dir=${workspaceFolder}/.vscode/chrome-profile"
+    ]
+}
+    ]
+}

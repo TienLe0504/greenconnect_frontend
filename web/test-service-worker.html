@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Service Worker</title>
+</head>
+<body>
+    <h1>Service Worker Test</h1>
+    <div id="status">Checking...</div>
+    <div id="token">Token: Loading...</div>
+    
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js';
+        import { getMessaging, getToken } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDJHy3p3uN204HJ5yxI2-eSQwLbYi474Us",
+            authDomain: "cloudgreenconnect.firebaseapp.com",
+            projectId: "cloudgreenconnect",
+            storageBucket: "cloudgreenconnect.firebasestorage.app",
+            messagingSenderId: "638386564394",
+            appId: "1:638386564394:web:adfe2613cd0c8812a9c253",
+            measurementId: "G-TXRX2E658X"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const messaging = getMessaging(app);
+
+        // Check Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(registrations => {
+                document.getElementById('status').innerHTML = 
+                    `Service Workers: ${registrations.length}<br>` +
+                    registrations.map(r => `- ${r.scope}`).join('<br>');
+            });
+
+            // Try to get token with VAPID key
+            const vapidKey = 'BLDHWpr68d7FmckSYiEcqrjGdQVVIczeMJaW0owzmga2zFJbmzMtsFgdlYIkl301r42wXwinsRzOOsyFeSlGXIw';
+            
+            console.log('Attempting to get FCM token...');
+            
+            Notification.requestPermission().then(permission => {
+                if (permission === 'granted') {
+                    console.log('Permission granted, getting token...');
+                    
+                    getToken(messaging, { vapidKey: vapidKey })
+                        .then(currentToken => {
+                            if (currentToken) {
+                                document.getElementById('token').innerHTML = 
+                                    `✅ Token: ${currentToken.substring(0, 30)}...`;
+                                console.log('FCM Token:', currentToken);
+                            } else {
+                                document.getElementById('token').innerHTML = 
+                                    '❌ No token available';
+                                console.log('No registration token available');
+                            }
+                        })
+                        .catch(err => {
+                            document.getElementById('token').innerHTML = 
+                                `❌ Error: ${err.message}`;
+                            console.error('Error getting token:', err);
+                        });
+                } else {
+                    document.getElementById('token').innerHTML = 
+                        '❌ Permission denied';
+                }
+            });
+        } else {
+            document.getElementById('status').innerHTML = 
+                '❌ Service Worker not supported';
+        }
+    </script>
+</body>
+</html>

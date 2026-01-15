@@ -1,0 +1,821 @@
+[
+  {
+    "province63": {
+      "name": "Thành phố Hà Nội",
+      "code": 1
+    },
+    "province34": {
+      "name": "Thành phố Hà Nội",
+      "code": 1
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Hà Giang",
+      "code": 2
+    },
+    "province34": {
+      "name": "Tỉnh Tuyên Quang",
+      "code": 8
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Cao Bằng",
+      "code": 4
+    },
+    "province34": {
+      "name": "Tỉnh Cao Bằng",
+      "code": 4
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Bắc Kạn",
+      "code": 6
+    },
+    "province34": {
+      "name": "Tỉnh Thái Nguyên",
+      "code": 19
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Tuyên Quang",
+      "code": 8
+    },
+    "province34": {
+      "name": "Tỉnh Tuyên Quang",
+      "code": 8
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Lào Cai",
+      "code": 10
+    },
+    "province34": {
+      "name": "Tỉnh Lào Cai",
+      "code": 15
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Điện Biên",
+      "code": 11
+    },
+    "province34": {
+      "name": "Tỉnh Điện Biên",
+      "code": 11
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Lai Châu",
+      "code": 12
+    },
+    "province34": {
+      "name": "Tỉnh Lai Châu",
+      "code": 12
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Sơn La",
+      "code": 14
+    },
+    "province34": {
+      "name": "Tỉnh Sơn La",
+      "code": 14
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Yên Bái",
+      "code": 15
+    },
+    "province34": {
+      "name": "Tỉnh Lào Cai",
+      "code": 15
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Hòa Bình",
+      "code": 17
+    },
+    "province34": {
+      "name": "Tỉnh Phú Thọ",
+      "code": 25
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Thái Nguyên",
+      "code": 19
+    },
+    "province34": {
+      "name": "Tỉnh Thái Nguyên",
+      "code": 19
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Lạng Sơn",
+      "code": 20
+    },
+    "province34": {
+      "name": "Tỉnh Lạng Sơn",
+      "code": 20
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Quảng Ninh",
+      "code": 22
+    },
+    "province34": {
+      "name": "Tỉnh Quảng Ninh",
+      "code": 22
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Bắc Giang",
+      "code": 24
+    },
+    "province34": {
+      "name": "Tỉnh Bắc Ninh",
+      "code": 24
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Phú Thọ",
+      "code": 25
+    },
+    "province34": {
+      "name": "Tỉnh Phú Thọ",
+      "code": 25
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Vĩnh Phúc",
+      "code": 26
+    },
+    "province34": {
+      "name": "Tỉnh Phú Thọ",
+      "code": 25
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Bắc Ninh",
+      "code": 27
+    },
+    "province34": {
+      "name": "Tỉnh Bắc Ninh",
+      "code": 24
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Hải Dương",
+      "code": 30
+    },
+    "province34": {
+      "name": "Thành phố Hải Phòng",
+      "code": 31
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Thành phố Hải Phòng",
+      "code": 31
+    },
+    "province34": {
+      "name": "Thành phố Hải Phòng",
+      "code": 31
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Hưng Yên",
+      "code": 33
+    },
+    "province34": {
+      "name": "Tỉnh Hưng Yên",
+      "code": 33
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Thái Bình",
+      "code": 34
+    },
+    "province34": {
+      "name": "Tỉnh Hưng Yên",
+      "code": 33
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Hà Nam",
+      "code": 35
+    },
+    "province34": {
+      "name": "Tỉnh Ninh Bình",
+      "code": 37
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Nam Định",
+      "code": 36
+    },
+    "province34": {
+      "name": "Tỉnh Ninh Bình",
+      "code": 37
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Ninh Bình",
+      "code": 37
+    },
+    "province34": {
+      "name": "Tỉnh Ninh Bình",
+      "code": 37
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Thanh Hóa",
+      "code": 38
+    },
+    "province34": {
+      "name": "Tỉnh Thanh Hóa",
+      "code": 38
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Nghệ An",
+      "code": 40
+    },
+    "province34": {
+      "name": "Tỉnh Nghệ An",
+      "code": 40
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Hà Tĩnh",
+      "code": 42
+    },
+    "province34": {
+      "name": "Tỉnh Hà Tĩnh",
+      "code": 42
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Quảng Bình",
+      "code": 44
+    },
+    "province34": {
+      "name": "Tỉnh Quảng Trị",
+      "code": 44
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Quảng Trị",
+      "code": 45
+    },
+    "province34": {
+      "name": "Tỉnh Quảng Trị",
+      "code": 44
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Thành phố Huế",
+      "code": 46
+    },
+    "province34": {
+      "name": "Thành phố Huế",
+      "code": 46
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Thành phố Đà Nẵng",
+      "code": 48
+    },
+    "province34": {
+      "name": "Thành phố Đà Nẵng",
+      "code": 48
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Quảng Nam",
+      "code": 49
+    },
+    "province34": {
+      "name": "Thành phố Đà Nẵng",
+      "code": 48
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Quảng Ngãi",
+      "code": 51
+    },
+    "province34": {
+      "name": "Tỉnh Quảng Ngãi",
+      "code": 51
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Bình Định",
+      "code": 52
+    },
+    "province34": {
+      "name": "Tỉnh Gia Lai",
+      "code": 52
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Phú Yên",
+      "code": 54
+    },
+    "province34": {
+      "name": "Tỉnh Đắk Lắk",
+      "code": 66
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Khánh Hòa",
+      "code": 56
+    },
+    "province34": {
+      "name": "Tỉnh Khánh Hòa",
+      "code": 56
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Ninh Thuận",
+      "code": 58
+    },
+    "province34": {
+      "name": "Tỉnh Khánh Hòa",
+      "code": 56
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Bình Thuận",
+      "code": 60
+    },
+    "province34": {
+      "name": "Tỉnh Lâm Đồng",
+      "code": 68
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Kon Tum",
+      "code": 62
+    },
+    "province34": {
+      "name": "Tỉnh Quảng Ngãi",
+      "code": 51
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Gia Lai",
+      "code": 64
+    },
+    "province34": {
+      "name": "Tỉnh Gia Lai",
+      "code": 52
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Đắk Lắk",
+      "code": 66
+    },
+    "province34": {
+      "name": "Tỉnh Đắk Lắk",
+      "code": 66
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Đắk Nông",
+      "code": 67
+    },
+    "province34": {
+      "name": "Tỉnh Lâm Đồng",
+      "code": 68
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Lâm Đồng",
+      "code": 68
+    },
+    "province34": {
+      "name": "Tỉnh Lâm Đồng",
+      "code": 68
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Bình Phước",
+      "code": 70
+    },
+    "province34": {
+      "name": "Tỉnh Đồng Nai",
+      "code": 75
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Tây Ninh",
+      "code": 72
+    },
+    "province34": {
+      "name": "Tỉnh Tây Ninh",
+      "code": 80
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Bình Dương",
+      "code": 74
+    },
+    "province34": {
+      "name": "Thành phố Hồ Chí Minh",
+      "code": 79
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Đồng Nai",
+      "code": 75
+    },
+    "province34": {
+      "name": "Tỉnh Đồng Nai",
+      "code": 75
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Bà Rịa - Vũng Tàu",
+      "code": 77
+    },
+    "province34": {
+      "name": "Thành phố Hồ Chí Minh",
+      "code": 79
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Thành phố Hồ Chí Minh",
+      "code": 79
+    },
+    "province34": {
+      "name": "Thành phố Hồ Chí Minh",
+      "code": 79
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Long An",
+      "code": 80
+    },
+    "province34": {
+      "name": "Tỉnh Tây Ninh",
+      "code": 80
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Tiền Giang",
+      "code": 82
+    },
+    "province34": {
+      "name": "Tỉnh Đồng Tháp",
+      "code": 82
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Bến Tre",
+      "code": 83
+    },
+    "province34": {
+      "name": "Tỉnh Vĩnh Long",
+      "code": 86
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Trà Vinh",
+      "code": 84
+    },
+    "province34": {
+      "name": "Tỉnh Vĩnh Long",
+      "code": 86
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Vĩnh Long",
+      "code": 86
+    },
+    "province34": {
+      "name": "Tỉnh Vĩnh Long",
+      "code": 86
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Đồng Tháp",
+      "code": 87
+    },
+    "province34": {
+      "name": "Tỉnh Đồng Tháp",
+      "code": 82
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh An Giang",
+      "code": 89
+    },
+    "province34": {
+      "name": "Tỉnh An Giang",
+      "code": 91
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Kiên Giang",
+      "code": 91
+    },
+    "province34": {
+      "name": "Tỉnh An Giang",
+      "code": 91
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Thành phố Cần Thơ",
+      "code": 92
+    },
+    "province34": {
+      "name": "Thành phố Cần Thơ",
+      "code": 92
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Hậu Giang",
+      "code": 93
+    },
+    "province34": {
+      "name": "Thành phố Cần Thơ",
+      "code": 92
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Sóc Trăng",
+      "code": 94
+    },
+    "province34": {
+      "name": "Thành phố Cần Thơ",
+      "code": 92
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Bạc Liêu",
+      "code": 95
+    },
+    "province34": {
+      "name": "Tỉnh Cà Mau",
+      "code": 96
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  },
+  {
+    "province63": {
+      "name": "Tỉnh Cà Mau",
+      "code": 96
+    },
+    "province34": {
+      "name": "Tỉnh Cà Mau",
+      "code": 96
+    },
+    "score": 100,
+    "reason": "verified_from_ward_data",
+    "match_type": "one_to_one"
+  }
+]

@@ -1,0 +1,1 @@
+// Voucher usage model

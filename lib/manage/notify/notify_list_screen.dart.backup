@@ -1,0 +1,619 @@
+// lib/manage/notifications/screens/notifications_list_screen.dart
+
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:green_connect/manage/layout/admin_layout.dart';
+import 'package:green_connect/manage/common/admin_colors.dart';
+import 'package:green_connect/manage/notify/notify_model.dart';
+import 'package:intl/intl.dart';
+import 'dart:math';
+
+class NotificationsListScreen extends StatefulWidget {
+  const NotificationsListScreen({Key? key}) : super(key: key);
+
+  @override
+  State<NotificationsListScreen> createState() =>
+      _NotificationsListScreenState();
+}
+
+class _NotificationsListScreenState extends State<NotificationsListScreen> {
+  late List<AppNotification> allNotifications;
+  late List<AppNotification> filteredNotifications;
+
+  final TextEditingController searchController = TextEditingController();
+  int currentPage = 1;
+  final int itemsPerPage = 20;
+
+  // Trạng thái cho bộ lọc
+  String filterStatus = 'all'; // 'all', 'read', 'unread'
+  DateTimeRange? filterDateRange;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadNotifications(); // Tải dữ liệu giả
+    searchController.addListener(_filterNotifications);
+  }
+
+  void _loadNotifications() {
+    final Random random = Random();
+    final List<String> types = ['ORDER', 'REVIEW', 'REFUND', 'MESSAGE'];
+    final List<String> titles = [
+      'Đơn hàng mới',
+      'Đánh giá mới',
+      'Yêu cầu hoàn tiền',
+      'Tin nhắn mới từ khách',
+    ];
+    final List<String> messages = [
+      'Bạn có đơn hàng #DH12345 mới từ Nguyễn Văn A.',
+      'Trần Thị B đã để lại 1 đánh giá 5 sao cho sản phẩm...',
+      'Khách hàng #KH5678 yêu cầu hoàn tiền cho đơn #DH12300.',
+      'Bạn có tin nhắn mới: "Shop ơi, giao hàng cho tôi..."',
+    ];
+
+    // Tạo 45 dòng dữ liệu giả
+    allNotifications = List.generate(45, (index) {
+      final typeIndex = random.nextInt(types.length);
+      return AppNotification(
+        id: 'noti_${index + 1}',
+        userId: 'user_${random.nextInt(5) + 1}',
+        type: types[typeIndex],
+        title: titles[typeIndex],
+        message: messages[typeIndex],
+        link: (types[typeIndex] == 'ORDER')
+            ? '/manage/orders/order_${random.nextInt(10)}'
+            : null,
+        isRead: random.nextBool(),
+        createdAt: DateTime.now().subtract(
+          Duration(days: index, hours: random.nextInt(24)),
+        ),
+      );
+    });
+
+    filteredNotifications = allNotifications;
+  }
+
+  void _filterNotifications() {
+    // Đây là nơi BLoC/Cubit sẽ xử lý filter
+    filteredNotifications = allNotifications.where((notification) {
+      final query = searchController.text.toLowerCase();
+      final matchesSearch =
+          notification.title.toLowerCase().contains(query) ||
+          notification.message.toLowerCase().contains(query);
+
+      final matchesStatus =
+          (filterStatus == 'all') ||
+          (filterStatus == 'read' && notification.isRead) ||
+          (filterStatus == 'unread' && !notification.isRead);
+
+      final matchesDate =
+          filterDateRange == null ||
+          (notification.createdAt.isAfter(filterDateRange!.start) &&
+              notification.createdAt.isBefore(filterDateRange!.end));
+
+      return matchesSearch && matchesStatus && matchesDate;
+    }).toList();
+
+    // Reset to page 1 after filtering
+    setState(() {
+      currentPage = 1;
+    });
+  }
+
+  // Hàm (giả lập) cập nhật trạng thái
+  void _toggleReadStatus(AppNotification notification) {
+    // Đây là nơi bạn sẽ gọi BLoC/Cubit:
+    // context.read<NotificationBloc>().add(ToggleReadStatus(notification.id));
+
+    // Giả lập cập nhật UI
+    setState(() {
+      final index = allNotifications.indexWhere((n) => n.id == notification.id);
+      if (index != -1) {
+        allNotifications[index].isRead = !allNotifications[index].isRead;
+        _filterNotifications();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Tính toán phân trang
+    final totalPages = (filteredNotifications.length / itemsPerPage).ceil();
+    final startIndex = (currentPage - 1) * itemsPerPage;
+    final endIndex = (startIndex + itemsPerPage).clamp(
+      0,
+      filteredNotifications.length,
+    );
+    final paginatedNotifications = filteredNotifications.sublist(
+      startIndex,
+      endIndex,
+    );
+
+    return AdminLayout(
+      pageTitle: 'Quản lý Thông báo',
+      currentRoute: '/manage/notifications', // Cập nhật route này
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header
+            _buildHeader(context),
+            const SizedBox(height: 24),
+
+            // Search + Filters
+            _buildSearchAndFilters(),
+            const SizedBox(height: 20),
+
+            // Notifications Table
+            _buildNotificationsTable(paginatedNotifications),
+            const SizedBox(height: 20),
+
+            // Pagination
+            _buildPagination(totalPages),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Thông báo hệ thống',
+              style: GoogleFonts.montserrat(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: AdminColors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Tổng: ${filteredNotifications.length} thông báo',
+              style: GoogleFonts.montserrat(
+                fontSize: 12,
+                color: AdminColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+        // Không có nút "Tạo mới" theo yêu cầu
+      ],
+    );
+  }
+
+  Widget _buildSearchAndFilters() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AdminColors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AdminColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 1),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          // Search bar
+          TextField(
+            controller: searchController,
+            decoration: InputDecoration(
+              hintText: 'Tìm kiếm theo tiêu đề, nội dung...',
+              hintStyle: GoogleFonts.montserrat(
+                color: AdminColors.textHint,
+                fontSize: 12,
+              ),
+              prefixIcon: Icon(Icons.search, color: AdminColors.textSecondary),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(color: AdminColors.border),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(color: AdminColors.border),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(
+                  color: AdminColors.primary,
+                  width: 2,
+                ),
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 10,
+              ),
+            ),
+            style: GoogleFonts.montserrat(fontSize: 12),
+          ),
+          const SizedBox(height: 12),
+
+          // Filter buttons
+          Row(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      _buildFilterButton('Tất cả', 'all'),
+                      const SizedBox(width: 8),
+                      _buildFilterButton('Chưa đọc', 'unread'),
+                      const SizedBox(width: 8),
+                      _buildFilterButton('Đã đọc', 'read'),
+                      const SizedBox(width: 8),
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.calendar_today, size: 14),
+                        label: Text(
+                          'Lọc theo ngày',
+                          style: GoogleFonts.montserrat(fontSize: 11),
+                        ),
+                        onPressed: () async {
+                          final picked = await showDateRangePicker(
+                            context: context,
+                            firstDate: DateTime(2020),
+                            lastDate: DateTime.now(),
+                          );
+                          if (picked != null) {
+                            setState(() {
+                              filterDateRange = picked;
+                              _filterNotifications();
+                            });
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFilterButton(String label, String value) {
+    final isActive = filterStatus == value;
+    return FilterChip(
+      label: Text(
+        label,
+        style: GoogleFonts.montserrat(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+          color: isActive ? Colors.white : AdminColors.textSecondary,
+        ),
+      ),
+      backgroundColor: isActive ? AdminColors.primary : Colors.transparent,
+      side: BorderSide(
+        color: isActive ? AdminColors.primary : AdminColors.border,
+      ),
+      onSelected: (selected) {
+        setState(() {
+          filterStatus = value;
+          _filterNotifications();
+        });
+      },
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    );
+  }
+
+  Widget _buildNotificationsTable(List<AppNotification> notifications) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AdminColors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AdminColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 1),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          // Table Header
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              color: AdminColors.background,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(12),
+                topRight: Radius.circular(12),
+              ),
+              border: Border(bottom: BorderSide(color: AdminColors.border)),
+            ),
+            child: Row(
+              children: [
+                const SizedBox(width: 40), // Cho chấm trạng thái
+                Expanded(flex: 3, child: _buildHeaderCell('Người dùng')),
+                Expanded(flex: 2, child: _buildHeaderCell('Loại')),
+                Expanded(flex: 7, child: _buildHeaderCell('Nội dung')),
+                Expanded(flex: 3, child: _buildHeaderCell('Ngày tạo')),
+                const SizedBox(width: 60), // Cho nút Hành động
+              ],
+            ),
+          ),
+
+          // Table Rows
+          ...notifications.map((notification) {
+            return MouseRegion(
+              cursor: SystemMouseCursors.click,
+              child: GestureDetector(
+                onTap: () {
+                  // Nếu có link thì đi tới link
+                  if (notification.link != null) {
+                    context.go(notification.link!);
+                  }
+                  // Đánh dấu là đã đọc
+                  _toggleReadStatus(notification);
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: notification.isRead
+                        ? Colors.transparent
+                        : AdminColors.background.withOpacity(0.5),
+                    border: Border(
+                      bottom: BorderSide(color: AdminColors.border),
+                    ),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  child: Row(
+                    children: [
+                      // Trạng thái đọc
+                      SizedBox(
+                        width: 40,
+                        child: notification.isRead
+                            ? null
+                            : Icon(
+                                Icons.circle,
+                                size: 8,
+                                color: AdminColors.primary,
+                              ),
+                      ),
+                      // Người dùng
+                      Expanded(
+                        flex: 3,
+                        child: Text(
+                          'User ID: ...${notification.userId.substring(notification.userId.length - 1)}', // Giả lập
+                          style: GoogleFonts.montserrat(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+
+                      // Loại
+                      Expanded(
+                        flex: 2,
+                        child: _buildTypeBadge(notification.type),
+                      ),
+
+                      // Nội dung
+                      Expanded(
+                        flex: 7,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              notification.title,
+                              style: GoogleFonts.montserrat(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: AdminColors.textPrimary,
+                              ),
+                            ),
+                            Text(
+                              notification.message,
+                              style: GoogleFonts.montserrat(
+                                fontSize: 11,
+                                color: AdminColors.textSecondary,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      // Ngày tạo
+                      Expanded(
+                        flex: 3,
+                        child: Text(
+                          DateFormat(
+                            'dd/MM/yyyy HH:mm',
+                          ).format(notification.createdAt),
+                          style: GoogleFonts.montserrat(fontSize: 12),
+                        ),
+                      ),
+                      // Hành động
+                      SizedBox(
+                        width: 60,
+                        child: IconButton(
+                          // *** SỬA Ở ĐÂY: DÙNG ICON THEO YÊU CẦU ***
+                          icon: Icon(
+                            // Nếu "Đã đọc" (isRead) -> hiển thị icon "đậm/xám" (mark unread)
+                            // Nếu "Chưa đọc" (!isRead) -> hiển thị icon "trắng/viền" (mark read)
+                            notification.isRead
+                                ? Icons.mark_email_unread
+                                : Icons.mark_email_read_outlined,
+                            size: 16,
+                            color: AdminColors.textSecondary,
+                          ),
+                          tooltip: notification.isRead
+                              ? 'Đánh dấu chưa đọc'
+                              : 'Đánh dấu đã đọc',
+                          onPressed: () {
+                            _toggleReadStatus(notification);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }).toList(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeaderCell(String text) {
+    return Text(
+      text,
+      style: GoogleFonts.montserrat(
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+        color: AdminColors.textSecondary,
+      ),
+    );
+  }
+
+  // Badge cho Loại thông báo
+  Widget _buildTypeBadge(String type) {
+    Color color;
+    IconData icon;
+    switch (type) {
+      case 'ORDER':
+        color = AdminColors.primary;
+        icon = Icons.shopping_cart_outlined;
+        break;
+      case 'REVIEW':
+        color = AdminColors.warning;
+        icon = Icons.star_outline;
+        break;
+      case 'REFUND':
+        color = AdminColors.error;
+        icon = Icons.currency_exchange;
+        break;
+      case 'MESSAGE':
+        color = AdminColors.info;
+        icon = Icons.message_outlined;
+        break;
+      default:
+        color = AdminColors.textHint;
+        icon = Icons.notifications_none;
+    }
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 12, color: color),
+          const SizedBox(width: 4),
+          Text(
+            type,
+            style: GoogleFonts.montserrat(
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // *** WIDGET PHÂN TRANG (Giống file ProductsListScreen) ***
+  Widget _buildPagination(int totalPages) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            'Trang $currentPage / $totalPages',
+            style: GoogleFonts.montserrat(
+              fontSize: 11,
+              color: AdminColors.textSecondary,
+            ),
+          ),
+          Row(
+            children: [
+              IconButton(
+                onPressed: currentPage > 1
+                    ? () {
+                        setState(() => currentPage--);
+                      }
+                    : null,
+                icon: const Icon(Icons.chevron_left, size: 20),
+              ),
+              ...List.generate(totalPages <= 5 ? totalPages : 5, (index) {
+                final pageNum = index + 1;
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() => currentPage = pageNum);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: currentPage == pageNum
+                            ? AdminColors.primary
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(
+                          color: currentPage == pageNum
+                              ? AdminColors.primary
+                              : AdminColors.border,
+                        ),
+                      ),
+                      child: Text(
+                        '$pageNum',
+                        style: GoogleFonts.montserrat(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          color: currentPage == pageNum
+                              ? Colors.white
+                              : AdminColors.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }),
+              IconButton(
+                onPressed: currentPage < totalPages
+                    ? () {
+                        setState(() => currentPage++);
+                      }
+                    : null,
+                icon: const Icon(Icons.chevron_right, size: 20),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+}

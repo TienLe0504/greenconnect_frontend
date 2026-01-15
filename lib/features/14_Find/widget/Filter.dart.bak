@@ -1,0 +1,608 @@
+// lib/features/14_Find/widget/Filter.dart
+
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class FilterWidget extends StatefulWidget {
+  final bool showCategory; // Hiển thị danh mục hay không
+  final Function(Map<String, dynamic>)? onFilterChanged;
+
+  const FilterWidget({Key? key, this.showCategory = true, this.onFilterChanged})
+    : super(key: key);
+
+  @override
+  State<FilterWidget> createState() => _FilterWidgetState();
+}
+
+class _FilterWidgetState extends State<FilterWidget> {
+  // Trạng thái dropdown - mặc định đều đóng
+  bool _priceExpanded = true;
+  bool _madeInExpanded = true;
+  bool _supplierExpanded = true;
+
+  // Giá trị được chọn
+  Set<String> _selectedDeliveryTypes = {};
+  Set<String> _selectedProductTypes = {};
+  String? _selectedPrice;
+  Set<String> _selectedMadeIn = {};
+  Set<String> _selectedSuppliers = {};
+
+  // Dữ liệu mẫu
+  final List<Map<String, dynamic>> _deliveryTypes = [
+    {'label': 'Giao hàng nội địa', 'icon': Icons.local_shipping},
+    {'label': 'Giao hàng toàn cầu', 'icon': Icons.public},
+  ];
+
+  final List<Map<String, dynamic>> _productTypes = [
+    {'label': 'Ưu đãi', 'icon': Icons.local_offer},
+    {'label': 'Hàng mới về', 'icon': Icons.new_releases},
+    {'label': 'Nhanh', 'icon': Icons.bolt},
+  ];
+
+  final List<String> _priceRanges = [
+    'Tất cả',
+    'Dưới 100.000đ',
+    '100.000đ - 200.000đ',
+    '200.000đ - 500.000đ',
+    '500.000đ - 1.000.000đ',
+    '1.000.000đ - 3.000.000đ',
+    'Trên 3.000.000đ',
+  ];
+
+  final List<String> _madeInOptions = [
+    'Việt Nam',
+    'Nhật Bản',
+    'Hàn Quốc',
+    'Thái Lan',
+    'Trung Quốc',
+    'Mỹ',
+    'Châu Âu',
+  ];
+
+  final List<String> _suppliers = [
+    'VeeFood',
+    'EITO JAPAN',
+    'Cali Nghien An Vat',
+    'Asian Market',
+    'Fresh Mart',
+    'Ocean Foods',
+    'Green Valley',
+    'Sunrise Trading',
+    'Golden Dragon',
+    'Lucky Store',
+    'Star Supplies',
+    'Moon Trading',
+  ];
+
+  void _resetFilters() {
+    setState(() {
+      _selectedDeliveryTypes.clear();
+      _selectedProductTypes.clear();
+      _selectedPrice = null;
+      _selectedMadeIn.clear();
+      _selectedSuppliers.clear();
+      _priceExpanded = false;
+      _madeInExpanded = false;
+      _supplierExpanded = false;
+    });
+    _notifyFilterChanged();
+  }
+
+  void _applyFilters() {
+    _notifyFilterChanged();
+    // Có thể thêm logic đóng filter drawer nếu cần
+  }
+
+  void _notifyFilterChanged() {
+    if (widget.onFilterChanged != null) {
+      widget.onFilterChanged!({
+        'deliveryTypes': _selectedDeliveryTypes.toList(),
+        'productTypes': _selectedProductTypes.toList(),
+        'price': _selectedPrice,
+        'madeIn': _selectedMadeIn.toList(),
+        'suppliers': _selectedSuppliers.toList(),
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Tính toán chiều cao động
+    double baseHeight = 180; // Header + Divider + Padding
+    double itemHeight = 40; // Chiều cao mỗi item
+
+    double totalHeight = baseHeight;
+
+    // Cộng chiều cao tiêu đề các section (luôn hiển thị)
+    totalHeight += 50 * 3; // 3 sections (Giá, Danh mục, Nhà cung cấp)
+
+    // Cộng chiều cao nội dung khi expanded
+    if (_priceExpanded) {
+      totalHeight += _priceRanges.length * itemHeight;
+    }
+    if (_madeInExpanded && widget.showCategory) {
+      totalHeight += _madeInOptions.length * itemHeight;
+    }
+    if (_supplierExpanded) {
+      totalHeight += _suppliers.length * itemHeight;
+    }
+
+    return Container(
+      margin: const EdgeInsets.only(left: 0, right: 20, top: 12),
+      height: totalHeight,
+      decoration: BoxDecoration(
+        color: const Color(0xFFE8F5FE),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header: Filters, Reset và Áp dụng
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: const BoxDecoration(
+              color: Color(0xFFE8F5FE),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(11),
+                topRight: Radius.circular(11),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Bộ lọc',
+                  style: GoogleFonts.montserrat(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: MouseRegion(
+                        cursor: SystemMouseCursors.click,
+                        child: GestureDetector(
+                          onTap: _applyFilters,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 10,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFEAF2FF),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: Colors.blue.shade600,
+                                width: 0.8,
+                              ),
+                            ),
+                            child: Text(
+                              'Áp dụng',
+                              textAlign: TextAlign.center,
+                              style: GoogleFonts.montserrat(
+                                fontSize: 13,
+                                color: Colors.blue.shade600,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: MouseRegion(
+                        cursor: SystemMouseCursors.click,
+                        child: GestureDetector(
+                          onTap: _resetFilters,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 10,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFE8F5FE),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: Colors.grey.shade400,
+                                width: 0.8,
+                              ),
+                            ),
+                            child: Text(
+                              'Reset',
+                              textAlign: TextAlign.center,
+                              style: GoogleFonts.montserrat(
+                                fontSize: 13,
+                                color: Colors.grey.shade700,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+
+          // Divider
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            child: const Divider(
+              color: Color.fromARGB(255, 208, 208, 208),
+              thickness: 0.6,
+              height: 1,
+            ),
+          ),
+
+          // Nội dung (không scroll)
+          Expanded(
+            child: Container(
+              color: const Color(0xFFE8F5FE),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Giá
+                    _buildDropdownSection(
+                      title: 'Giá',
+                      icon: Icons.attach_money_outlined,
+                      isExpanded: _priceExpanded,
+                      onToggle: () =>
+                          setState(() => _priceExpanded = !_priceExpanded),
+                      child: _priceExpanded
+                          ? _buildPriceList()
+                          : const SizedBox.shrink(),
+                    ),
+                    const SizedBox(height: 2),
+
+                    // Danh mục
+                    if (widget.showCategory) ...[
+                      _buildDropdownSection(
+                        title: 'Danh mục',
+                        icon: Icons.public_outlined,
+                        isExpanded: _madeInExpanded,
+                        onToggle: () =>
+                            setState(() => _madeInExpanded = !_madeInExpanded),
+                        child: _madeInExpanded
+                            ? _buildMadeInList()
+                            : const SizedBox.shrink(),
+                      ),
+                      const SizedBox(height: 2),
+                    ],
+
+                    // Nhà cung cấp
+                    _buildDropdownSection(
+                      title: 'Nhà cung cấp',
+                      icon: Icons.store_outlined,
+                      isExpanded: _supplierExpanded,
+                      onToggle: () => setState(
+                        () => _supplierExpanded = !_supplierExpanded,
+                      ),
+                      child: _supplierExpanded
+                          ? _buildSupplierList()
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDropdownSection({
+    required String title,
+    required IconData icon,
+    required bool isExpanded,
+    required VoidCallback onToggle,
+    required Widget child,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        InkWell(
+          onTap: onToggle,
+          borderRadius: BorderRadius.circular(8),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  title,
+                  style: GoogleFonts.montserrat(
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black87,
+                  ),
+                ),
+                Icon(
+                  isExpanded
+                      ? Icons.keyboard_arrow_up
+                      : Icons.keyboard_arrow_down,
+                  color: Colors.black87,
+                  size: 24,
+                ),
+              ],
+            ),
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+
+  Widget _buildDeliveryTypeList() {
+    return Container(
+      constraints: const BoxConstraints(maxHeight: 200),
+      padding: const EdgeInsets.only(top: 8, left: 8),
+      child: ListView.builder(
+        shrinkWrap: true,
+        physics: const AlwaysScrollableScrollPhysics(),
+        itemCount: _deliveryTypes.length,
+        itemBuilder: (context, index) {
+          final item = _deliveryTypes[index];
+          final label = item['label'] as String;
+          final isSelected = _selectedDeliveryTypes.contains(label);
+          return CheckboxListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            title: Text(
+              label,
+              style: GoogleFonts.montserrat(
+                fontSize: 14,
+                color: Colors.black87,
+              ),
+            ),
+            value: isSelected,
+            activeColor: const Color(0xFF4A90E2),
+            onChanged: (bool? value) {
+              setState(() {
+                if (value == true) {
+                  _selectedDeliveryTypes.add(label);
+                } else {
+                  _selectedDeliveryTypes.remove(label);
+                }
+              });
+              _notifyFilterChanged();
+            },
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildProductTypeList() {
+    return Container(
+      constraints: const BoxConstraints(maxHeight: 200),
+      padding: const EdgeInsets.only(top: 8, left: 8),
+      child: ListView.builder(
+        shrinkWrap: true,
+        physics: const AlwaysScrollableScrollPhysics(),
+        itemCount: _productTypes.length,
+        itemBuilder: (context, index) {
+          final item = _productTypes[index];
+          final label = item['label'] as String;
+          final isSelected = _selectedProductTypes.contains(label);
+          return CheckboxListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            title: Text(
+              label,
+              style: GoogleFonts.montserrat(
+                fontSize: 14,
+                color: Colors.black87,
+              ),
+            ),
+            value: isSelected,
+            activeColor: const Color(0xFF4A90E2),
+            onChanged: (bool? value) {
+              setState(() {
+                if (value == true) {
+                  _selectedProductTypes.add(label);
+                } else {
+                  _selectedProductTypes.remove(label);
+                }
+              });
+              _notifyFilterChanged();
+            },
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildPriceList() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 4, left: 0),
+      child: Column(
+        children: _priceRanges.map((price) {
+          final isSelected = _selectedPrice == price;
+          return InkWell(
+            onTap: () {
+              setState(() {
+                _selectedPrice = isSelected ? null : price;
+              });
+              _notifyFilterChanged();
+            },
+            borderRadius: BorderRadius.circular(6),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+              child: Row(
+                children: [
+                  Container(
+                    width: 20,
+                    height: 20,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.rectangle,
+                      borderRadius: BorderRadius.circular(3),
+                      border: Border.all(
+                        color: isSelected
+                            ? const Color(0xFF4A90E2)
+                            : Colors.grey.shade600,
+                        width: 2,
+                      ),
+                      color: isSelected
+                          ? const Color(0xFF4A90E2)
+                          : Colors.white,
+                    ),
+                    child: isSelected
+                        ? const Icon(Icons.check, size: 14, color: Colors.white)
+                        : null,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      price,
+                      style: GoogleFonts.montserrat(
+                        fontSize: 14,
+                        color: Colors.black87,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      overflow: TextOverflow.visible,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  Widget _buildMadeInList() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 4, left: 0),
+      child: Column(
+        children: _madeInOptions.map((madeIn) {
+          final isSelected = _selectedMadeIn.contains(madeIn);
+          return InkWell(
+            onTap: () {
+              setState(() {
+                if (isSelected) {
+                  _selectedMadeIn.remove(madeIn);
+                } else {
+                  _selectedMadeIn.add(madeIn);
+                }
+              });
+              _notifyFilterChanged();
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+              child: Row(
+                children: [
+                  Container(
+                    width: 20,
+                    height: 20,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.rectangle,
+                      borderRadius: BorderRadius.circular(3),
+                      border: Border.all(
+                        color: isSelected
+                            ? const Color(0xFF4A90E2)
+                            : Colors.grey.shade600,
+                        width: 2,
+                      ),
+                      color: isSelected
+                          ? const Color(0xFF4A90E2)
+                          : Colors.white,
+                    ),
+                    child: isSelected
+                        ? const Icon(Icons.check, size: 14, color: Colors.white)
+                        : null,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      madeIn,
+                      style: GoogleFonts.montserrat(
+                        fontSize: 14,
+                        color: Colors.black87,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      overflow: TextOverflow.visible,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  Widget _buildSupplierList() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 4, left: 0),
+      child: Column(
+        children: _suppliers.map((supplier) {
+          final isSelected = _selectedSuppliers.contains(supplier);
+          return InkWell(
+            onTap: () {
+              setState(() {
+                if (isSelected) {
+                  _selectedSuppliers.remove(supplier);
+                } else {
+                  _selectedSuppliers.add(supplier);
+                }
+              });
+              _notifyFilterChanged();
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+              child: Row(
+                children: [
+                  Container(
+                    width: 20,
+                    height: 20,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.rectangle,
+                      borderRadius: BorderRadius.circular(3),
+                      border: Border.all(
+                        color: isSelected
+                            ? const Color(0xFF4A90E2)
+                            : Colors.grey.shade600,
+                        width: 2,
+                      ),
+                      color: isSelected
+                          ? const Color(0xFF4A90E2)
+                          : Colors.white,
+                    ),
+                    child: isSelected
+                        ? const Icon(Icons.check, size: 14, color: Colors.white)
+                        : null,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      supplier,
+                      style: GoogleFonts.montserrat(
+                        fontSize: 14,
+                        color: Colors.black87,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      overflow: TextOverflow.visible,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+}

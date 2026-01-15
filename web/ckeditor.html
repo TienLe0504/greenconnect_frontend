@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>CKEditor</title>
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+    <style>
+        #editor {
+            height: 100%;
+        }
+        body, html {
+            margin: 0;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="editor"></div>
+    <script>
+        let editor;
+
+        ClassicEditor
+            .create(document.querySelector("#editor"))
+            .then(e => editor = e);
+
+        // nhận message từ Flutter
+        window.addEventListener("message", (event) => {
+            const data = event.data;
+            if (data === "getData") {
+                window.parent.postMessage(editor.getData(), "*");
+            } else if (data.type === "setData") {
+                editor.setData(data.value);
+            }
+        });
+    </script>
+</body>
+</html>

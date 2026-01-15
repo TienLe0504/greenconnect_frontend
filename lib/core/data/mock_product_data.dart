@@ -1,0 +1,1046 @@
+/// Mock JSON data for testing product widgets without backend
+class MockProductData {
+  static const String productsJson = '''
+{
+  "data": [
+    {
+      "id": "prod-001",
+      "name": "Sầu riêng chất lượng cao 1",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 450000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-002",
+      "name": "Sầu riêng 2 chất lượng cao giá rẻ bất ngờ nhanh tay mua liền",
+      "description": "Fresh premium quality grass-fed beef, perfect for grilling",
+      "slug": "premium-raw-meat",
+      "categoryId": "cat-meat-001",
+      "categoryName": "Meat",
+      "supplierId": "sup-002",
+      "supplierName": "Prime Meats Co.",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.9,
+      "reviewCount": 243,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-05T10:00:00Z",
+      "updatedAt": "2025-01-20T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-002",
+        "name": "1kg",
+        "sku": "MEAT-1KG-001",
+        "price": 450000,
+        "discountPercentage": 17.0,
+        "stockQuantity": 80,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-003",
+      "name": "Sầu riêng 3 chất lượng cao",
+      "description": "Sweet and juicy seedless green grapes, imported from California",
+      "slug": "green-grapes-premium",
+      "categoryId": "cat-fruit-001",
+      "categoryName": "Fruits",
+      "supplierId": "sup-003",
+      "supplierName": "Tropical Fruits Ltd",
+      "isActive": true,
+      "isFeatured": false,
+      "averageRating": 4.6,
+      "reviewCount": 98,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-10T10:00:00Z",
+      "updatedAt": "2025-01-25T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-003",
+        "name": "500g",
+        "sku": "GRAPE-500G-001",
+        "price": 450000,
+        "discountPercentage": null,
+        "stockQuantity": 200,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-004",
+      "name": "Sầu riêng 4 chất lượng cao",
+      "description": "Young coconut with sweet water, perfect for healthy drinks",
+      "slug": "fresh-coconut",
+      "categoryId": "cat-fruit-001",
+      "categoryName": "Fruits",
+      "supplierId": "sup-003",
+      "supplierName": "Tropical Fruits Ltd",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.7,
+      "reviewCount": 145,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-12T10:00:00Z",
+      "updatedAt": "2025-01-28T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-004",
+        "name": "1 piece",
+        "sku": "COCO-PC-001",
+        "price": 25.00,
+        "discountPercentage": null,
+        "stockQuantity": 100,
+        "unit": "piece",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-005",
+      "name": "Organic Banana",
+      "description": "Fresh organic bananas, rich in potassium and vitamins",
+      "slug": "organic-banana",
+      "categoryId": "cat-fruit-001",
+      "categoryName": "Fruits",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": false,
+      "averageRating": 4.5,
+      "reviewCount": 189,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-15T10:00:00Z",
+      "updatedAt": "2025-02-01T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-005",
+        "name": "1kg",
+        "sku": "BAN-1KG-001",
+        "price": 18.00,
+        "discountPercentage": 16.0,
+        "stockQuantity": 300,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-006",
+      "name": "Fresh Pineapple",
+      "description": "Sweet tropical pineapple, perfect for fresh juice or desserts",
+      "slug": "fresh-pineapple",
+      "categoryId": "cat-fruit-001",
+      "categoryName": "Fruits",
+      "supplierId": "sup-003",
+      "supplierName": "Tropical Fruits Ltd",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 167,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-18T10:00:00Z",
+      "updatedAt": "2025-02-03T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-006",
+        "name": "1 piece",
+        "sku": "PINE-PC-001",
+        "price": 42000,
+        "discountPercentage": null,
+        "stockQuantity": 120,
+        "unit": "piece",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-007",
+      "name": "Pasta Fonte de Fibras",
+      "description": "Whole wheat pasta rich in fiber, perfect for healthy meals",
+      "slug": "pasta-fonte-de-fibras",
+      "categoryId": "cat-grain-001",
+      "categoryName": "Grains",
+      "supplierId": "sup-004",
+      "supplierName": "Healthy Foods Inc",
+      "isActive": true,
+      "isFeatured": false,
+      "averageRating": 4.4,
+      "reviewCount": 78,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-20T10:00:00Z",
+      "updatedAt": "2025-02-05T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-007",
+        "name": "500g",
+        "sku": "PASTA-500G-001",
+        "price": 129.00,
+        "discountPercentage": null,
+        "stockQuantity": 250,
+        "unit": "pack",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-008",
+      "name": "Organic Coffee Beans",
+      "description": "Premium Arabica coffee beans, roasted to perfection",
+      "slug": "organic-coffee-beans",
+      "categoryId": "cat-bev-001",
+      "categoryName": "Beverages",
+      "supplierId": "sup-005",
+      "supplierName": "Coffee Masters",
+      "isActive": true,
+      "isFeatured": false,
+      "averageRating": 4.9,
+      "reviewCount": 312,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-22T10:00:00Z",
+      "updatedAt": "2025-02-07T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-008",
+        "name": "250g",
+        "sku": "COFFEE-250G-001",
+        "price": 85.00,
+        "discountPercentage": 10.0,
+        "stockQuantity": 180,
+        "unit": "pack",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-009",
+      "name": "Magic Toast Crackers",
+      "description": "Crispy crackers perfect for snacking or appetizers",
+      "slug": "magic-toast-crackers",
+      "categoryId": "cat-snack-001",
+      "categoryName": "Snacks",
+      "supplierId": "sup-004",
+      "supplierName": "Healthy Foods Inc",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.3,
+      "reviewCount": 92,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-25T10:00:00Z",
+      "updatedAt": "2025-02-10T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-009",
+        "name": "200g",
+        "sku": "TOAST-200G-001",
+        "price": 29.00,
+        "discountPercentage": 17.0,
+        "stockQuantity": 400,
+        "unit": "pack",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-010",
+      "name": "Fresh Watermelon",
+      "description": "Sweet and juicy watermelon, perfect for hot summer days",
+      "slug": "fresh-watermelon",
+      "categoryId": "cat-fruit-001",
+      "categoryName": "Fruits",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": false,
+      "averageRating": 4.7,
+      "reviewCount": 134,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-28T10:00:00Z",
+      "updatedAt": "2025-02-12T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-010",
+        "name": "1 piece",
+        "sku": "WATER-PC-001",
+        "price": 65.00,
+        "discountPercentage": null,
+        "stockQuantity": 90,
+        "unit": "piece",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-011",
+      "name": "Organic Temperos Seasoning",
+      "description": "Natural herb mix for perfect seasoning of your dishes",
+      "slug": "organic-temperos-seasoning",
+      "categoryId": "cat-spice-001",
+      "categoryName": "Spices",
+      "supplierId": "sup-004",
+      "supplierName": "Healthy Foods Inc",
+      "isActive": true,
+      "isFeatured": false,
+      "averageRating": 4.6,
+      "reviewCount": 67,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-02-01T10:00:00Z",
+      "updatedAt": "2025-02-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-011",
+        "name": "100g",
+        "sku": "TEMP-100G-001",
+        "price": 39.00,
+        "discountPercentage": null,
+        "stockQuantity": 160,
+        "unit": "pack",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-012",
+      "name": "Organic Wine Classico",
+      "description": "Premium organic red wine, aged to perfection",
+      "slug": "organic-wine-classico",
+      "categoryId": "cat-bev-001",
+      "categoryName": "Beverages",
+      "supplierId": "sup-006",
+      "supplierName": "Wine Excellence",
+      "isActive": true,
+      "isFeatured": false,
+      "averageRating": 4.8,
+      "reviewCount": 203,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-02-03T10:00:00Z",
+      "updatedAt": "2025-02-18T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-012",
+        "name": "750ml",
+        "sku": "WINE-750ML-001",
+        "price": 119.00,
+        "discountPercentage": null,
+        "stockQuantity": 75,
+        "unit": "bottle",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+        {
+      "id": "prod-013",
+      "name": "Organic Temperos Seasoning",
+      "description": "Natural herb mix for perfect seasoning of your dishes",
+      "slug": "organic-temperos-seasoning",
+      "categoryId": "cat-spice-001",
+      "categoryName": "Spices",
+      "supplierId": "sup-004",
+      "supplierName": "Healthy Foods Inc",
+      "isActive": true,
+      "isFeatured": false,
+      "averageRating": 4.6,
+      "reviewCount": 67,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-02-01T10:00:00Z",
+      "updatedAt": "2025-02-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-011",
+        "name": "100g",
+        "sku": "TEMP-100G-001",
+        "price": 39.00,
+        "discountPercentage": null,
+        "stockQuantity": 160,
+        "unit": "pack",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-014",
+      "name": "Organic Wine Classico",
+      "description": "Premium organic red wine, aged to perfection",
+      "slug": "organic-wine-classico",
+      "categoryId": "cat-bev-001",
+      "categoryName": "Beverages",
+      "supplierId": "sup-006",
+      "supplierName": "Wine Excellence",
+      "isActive": true,
+      "isFeatured": false,
+      "averageRating": 4.8,
+      "reviewCount": 203,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-02-03T10:00:00Z",
+      "updatedAt": "2025-02-18T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-012",
+        "name": "750ml",
+        "sku": "WINE-750ML-001",
+        "price": 119.00,
+        "discountPercentage": null,
+        "stockQuantity": 75,
+        "unit": "bottle",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-015",
+      "name": "Sầu riêng 5 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-016",
+      "name": "Sầu riêng 6 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-017",
+      "name": "Sầu riêng  7 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-018",
+      "name": "Sầu riêng 8 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-019",
+      "name": "Sầu riêng 9 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-020",
+      "name": "Sầu riêng 10 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-021",
+      "name": "Sầu riêng 11 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-022",
+      "name": "Sầu riêng 12 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-023",
+      "name": "Sầu riêng 13 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-024",
+      "name": "Sầu riêng 14 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-025",
+      "name": "Sầu riêng 15 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-026",
+      "name": "Sầu riêng 16 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-027",
+      "name": "Sầu riêng 17 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-028",
+      "name": "Sầu riêng 18 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-029",
+      "name": "Sầu riêng 19 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-030",
+      "name": "Sầu riêng 20 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-031",
+      "name": " Sầu riêng 21 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-032",
+      "name": "Sầu riêng 22 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    },
+    {
+      "id": "prod-033",
+      "name": "Sầu riêng 23 chất lượng cao",
+      "description": "Premium quality vine-ripened tomatoes grown without pesticides",
+      "slug": "fresh-organic-tomatoes",
+      "categoryId": "cat-veg-001",
+      "categoryName": "Vegetables",
+      "supplierId": "sup-001",
+      "supplierName": "Green Valley Farms",
+      "isActive": true,
+      "isFeatured": true,
+      "averageRating": 4.8,
+      "reviewCount": 156,
+      "mainImageUrl": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-15T08:30:00Z",
+      "defaultVariant": {
+        "id": "var-001",
+        "name": "1kg",
+        "sku": "TOM-1KG-001",
+        "price": 45000,
+        "discountPercentage": 15.0,
+        "stockQuantity": 150,
+        "unit": "kg",
+        "isActive": true
+      },
+      "images": [
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png",
+        "https://png.pngtree.com/png-clipart/20250416/original/pngtree-durian-fruit-on-transparent-background-png-image_20750732.png"
+      ]
+    }
+  ]
+}
+''';
+}

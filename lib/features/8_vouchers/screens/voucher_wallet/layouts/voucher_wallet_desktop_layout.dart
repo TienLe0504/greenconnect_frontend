@@ -1,0 +1,1 @@
+// Voucher wallet desktop layout

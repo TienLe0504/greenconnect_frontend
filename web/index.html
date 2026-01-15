@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- Google Sign In Client ID for Web -->
+  <meta name="google-signin-client_id" content="638386564394-5uo307f1gba9ap202d26aqa8t493cou9.apps.googleusercontent.com">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Green Connect">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Green Connect</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- 🔥 PRELOAD Firebase scripts để Service Worker load nhanh hơn -->
+  <link rel="preload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js" as="script">
+  <link rel="preload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js" as="script">
+
+</head>
+<body>
+  <!-- 🔥 QUAN TRỌNG: Register Service Worker NGAY ĐẦU TIÊN, TRƯỚC KHI LOAD FLUTTER -->
+  <script>
+    console.log('🚀 [index.html] Starting Service Worker registration...');
+    
+    // 🔥 TẠO UNIQUE SCOPE DỰA TRÊN PORT ĐỂ TRÁNH XUNG ĐỘT TRÊN LOCALHOST
+    const currentPort = window.location.port || '80';
+    const currentOrigin = window.location.origin;
+    console.log('🔍 [index.html] Current port:', currentPort);
+    console.log('🔍 [index.html] Current origin:', currentOrigin);
+
+    // 🚌 GLOBAL VARIABLE để Flutter có thể access
+    window.fcmBackgroundMessages = [];
+    
+    // 🚌 LISTEN FOR SERVICE WORKER MESSAGES (Background notifications)
+    navigator.serviceWorker.addEventListener('message', function(event) {
+      console.log('📬 [index.html] Received message from Service Worker:', event.data);
+      
+      if (event.data && event.data.type === 'FCM_BACKGROUND_MESSAGE') {
+        console.log('🔔 [index.html] FCM Background message received!');
+        
+        // Store in global array for Flutter to pick up
+        window.fcmBackgroundMessages.push(event.data.payload);
+        
+        // Dispatch custom event for Flutter to listen
+        window.dispatchEvent(new CustomEvent('fcm-background-message', {
+          detail: event.data.payload
+        }));
+      }
+    });
+    
+    if ('serviceWorker' in navigator) {
+      // Register Service Worker với scope specific cho origin này
+      navigator.serviceWorker.register('/firebase-messaging-sw.js', {
+        scope: '/'
+      })
+      .then((registration) => {
+        console.log('✅ [index.html] Service Worker registered successfully');
+        console.log('   Scope:', registration.scope);
+        console.log('   Origin:', currentOrigin);
+        console.log('   Port:', currentPort);
+        console.log('   State:', registration.active?.state || 'pending');
+        
+        // Đợi Service Worker active
+        if (registration.installing) {
+          console.log('⏳ [index.html] Service Worker installing...');
+          registration.installing.addEventListener('statechange', function(e) {
+            console.log('📢 [index.html] Service Worker state:', e.target.state);
+            if (e.target.state === 'activated') {
+              console.log('✅ [index.html] Service Worker activated!');
+            }
+          });
+        } else if (registration.active) {
+          console.log('✅ [index.html] Service Worker already active');
+        }
+      })
+      .catch((error) => {
+        console.error('❌ [index.html] Service Worker registration FAILED:', error);
+      });
+    } else {
+      console.warn('⚠️ [index.html] Service Worker not supported in this browser');
+    }
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
